@@ -1,0 +1,19 @@
+version: '3.8'
+
+services:
+  # The Redis Fridge
+  redis:
+    image: redis:alpine
+    restart: always
+
+  # Your Python House
+  auth-service:
+    build: .
+    ports:
+      - "8000:8000"
+    env_file:
+      - .env
+    environment:
+      - REDIS_HOST=redis  # Tell Python to look for the 'redis' box
+    depends_on:
+      - redis
